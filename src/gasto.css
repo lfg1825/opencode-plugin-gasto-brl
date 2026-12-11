@@ -1,0 +1,22 @@
+.gbrl-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 0 6px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-text-text-faint, var(--text-faint, inherit));
+}
+
+.gbrl-badge[data-pending="true"] {
+  opacity: 0.6;
+}
+
+.gbrl-value {
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-text-text-weak, var(--text-weak, inherit));
+}

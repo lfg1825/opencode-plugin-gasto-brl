@@ -1,0 +1,54 @@
+{
+  "name": "opencode-plugin-gasto-brl",
+  "version": "0.1.0",
+  "description": "Mostra o custo da sessão em reais (BRL) no OpenCode Desktop",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "lfg1825",
+    "url": "https://github.com/lfg1825"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lfg1825/opencode-plugin-gasto-brl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lfg1825/opencode-plugin-gasto-brl/issues"
+  },
+  "homepage": "https://github.com/lfg1825/opencode-plugin-gasto-brl#readme",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "brl",
+    "cambio",
+    "custo"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.2",
+    "effect": "4.1.0",
+    "solid-js": "1.9.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-solid": "2.11.10"
+  }
+}
