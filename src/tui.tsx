@@ -7,7 +7,6 @@ import { Show, createSignal } from "solid-js"
 const REFRESH_MS = 30 * 60 * 1000
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" })
-const usd = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" })
 
 function readNumber(value: unknown): number | undefined {
   if (typeof value === "number") return Number.isFinite(value) ? value : undefined
@@ -18,13 +17,10 @@ function readNumber(value: unknown): number | undefined {
   return undefined
 }
 
-function readBoolean(value: unknown, fallback: boolean): boolean {
-  return typeof value === "boolean" ? value : fallback
-}
-
 /**
- * TUI part: shows the session cost in BRL on the footer's status row, next to the
- * host's own indicators. Loaded as source by the OpenCode CLI — no build step.
+ * TUI part: shows the session cost in BRL in parentheses, right after the host's
+ * own USD figure on the footer's status row (`$0.01 (R$ 0,04)`). Loaded as source
+ * by the OpenCode CLI — no build step.
  */
 export default Plugin.define({
   id: "gasto-brl",
@@ -33,15 +29,15 @@ export default Plugin.define({
 
     const fixedRate = readNumber(options.rate)
     const iof = readNumber(options.iof) ?? 0
-    const showUsd = readBoolean(options.showUsd, false)
 
-    /** USD → BRL; undefined until a quote arrives (the label shows `R$ —` meanwhile). */
+    /** USD → BRL; undefined until a quote arrives (nothing shows meanwhile). */
     const [rate, setRate] = createSignal<number | undefined>(fixedRate)
 
+    /** `(R$ 0,04)` next to the native `$0.01`; nothing without a quote or a zero cost. */
     const label = (cost: number) => {
       const current = rate()
-      const text = current === undefined ? "R$ —" : brl.format(cost * current * (1 + iof / 100))
-      return showUsd ? `${text} · ${usd.format(cost)}` : text
+      if (current === undefined) return undefined
+      return `(${brl.format(cost * current * (1 + iof / 100))})`
     }
 
     const unregister = context.ui.slot({
@@ -49,8 +45,8 @@ export default Plugin.define({
       render: (input) => {
         const cost = () => (input.sessionID ? context.data.session.cost(input.sessionID) : 0)
         return (
-          <Show when={input.sessionID}>
-            <text>{` ${label(cost())}`}</text>
+          <Show when={input.sessionID && cost() > 0 ? label(cost()) : undefined}>
+            {(text) => <text>{` ${text}`}</text>}
           </Show>
         )
       },
