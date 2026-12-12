@@ -1,7 +1,7 @@
 {
   "name": "opencode-plugin-gasto-brl",
-  "version": "0.1.0",
-  "description": "Mostra o custo da sessão em reais (BRL) no OpenCode Desktop",
+  "version": "0.2.0",
+  "description": "Mostra o custo da sessão em reais (BRL) no OpenCode Desktop e no CLI",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -28,6 +28,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
+    "./tui": "./src/tui.tsx",
     "./gui-experimental": "./dist/gui-experimental.cjs"
   },
   "files": [
@@ -41,9 +42,17 @@
     "prepublishOnly": "npm run typecheck && npm run build"
   },
   "dependencies": {
-    "@opencode/plugin": "2.2.7"
+    "@opencode/plugin": "2.4.5"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.1",
+    "@opentui/solid": ">=0.8.1",
+    "solid-js": ">=1.9.0"
   },
   "devDependencies": {
+    "@opencode/theme": "2.4.5",
+    "@opentui/core": "0.8.1",
+    "@opentui/solid": "0.8.1",
     "@types/node": "24.12.2",
     "effect": "4.1.0",
     "solid-js": "1.9.17",

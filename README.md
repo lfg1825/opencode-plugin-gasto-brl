@@ -1,9 +1,10 @@
 # opencode-plugin-gasto-brl
 
-Mostra o custo da sessão em **reais (BRL)** no OpenCode Desktop, ao lado do valor em dólar que o app já exibe.
+Mostra o custo da sessão em **reais (BRL)** no OpenCode Desktop e no OpenCode CLI, junto do que o app já mostra.
 
-- **Cabeçalho da sessão:** um selo `R$ 1,59` antes do botão nativo de uso (`28k · $0.28`).
-- **Painel de contexto da sessão:** o valor em reais aparece ao lado do `US$ 0,28`.
+- **Desktop — cabeçalho da sessão:** um selo `R$ 1,59` antes do botão nativo de uso (`28k · $0.28`).
+- **Desktop — painel de contexto da sessão:** o valor em reais aparece ao lado do `US$ 0,28`.
+- **CLI — rodapé da sessão:** `R$ 1,61` na linha de status, ao lado dos indicadores nativos (tokens, contexto).
 - **Cotação ao vivo** USD→BRL da [AwesomeAPI](https://economia.awesomeapi.com.br/json/last/USD-BRL), buscada no
   processo principal do app, com cache de 30 minutos e fallback para a última cotação boa quando a rede falha.
 - Sem chaves de API, sem telemetria: a única requisição externa é a cotação, pública e anônima.
@@ -24,7 +25,9 @@ ou pelo CLI:
 opencode plugin add opencode-plugin-gasto-brl
 ```
 
-Depois reinicie o OpenCode Desktop. O plugin aparece em **Settings › Extensions › Plugins**.
+Depois reinicie o OpenCode Desktop e reabra o CLI (`opencode`). O plugin aparece em **Settings › Extensions › Plugins**
+no Desktop; no CLI, `opencode plugin list` mostra o pacote. A parte do CLI carrega automaticamente junto do
+pacote — não precisa de configuração extra.
 
 ## Opções
 
@@ -72,12 +75,15 @@ ao lado do custo em dólar de forma tolerante — se o app mudar o layout, o plu
 - O valor é uma **estimativa**: não inclui spread cambial nem impostos além do `iof` configurado.
 - **Planos por assinatura** reportam custo `0`, então o selo mostra `R$ 0,00`.
 - Sem rede e sem cotação em cache, aparece `R$ —` em vez de um número errado.
-- A API de GUI do OpenCode é experimental: uma atualização do app pode exigir ajuste no plugin.
+- As APIs de GUI e TUI do OpenCode são experimentais: uma atualização do app pode exigir ajuste no plugin.
 
 ## Compatibilidade
 
-Construído e testado contra o OpenCode Desktop **2.2.7** (`@opencode/plugin` 2.2.7). A API de GUI é
-experimental e pode mudar entre versões do app.
+- **Desktop:** construído e testado contra o OpenCode Desktop **2.2.7+** (`./gui-experimental`).
+- **CLI:** testado contra o OpenCode CLI **2.4.5** (`./tui`). O TUI nativo não exibe custo em moeda —
+  no terminal, o valor em reais é a própria informação de gasto.
+
+Ambas as APIs são experimentais e podem mudar entre versões do OpenCode.
 
 ## Desenvolvimento
 
@@ -96,11 +102,11 @@ GUI (`./gui-experimental`, o bundle que o Desktop carrega). Veja a
 
 ## English
 
-Shows the session cost in **Brazilian reais (BRL)** in OpenCode Desktop, next to the native USD figure —
-both in the session header and in the session context panel. Live USD→BRL quote from AwesomeAPI (no API key),
-cached for 30 minutes with stale-cache fallback. Install with `opencode plugin add opencode-plugin-gasto-brl`
-or add `"plugins": ["opencode-plugin-gasto-brl"]` to your global `opencode.jsonc` and restart the app.
-The value is an estimate (`USD × rate × (1 + iof)`); subscription plans report zero cost.
+Shows the session cost in **Brazilian reais (BRL)** in OpenCode Desktop (session header + context panel) and in
+the OpenCode CLI (footer status row). Live USD→BRL quote from AwesomeAPI (no API key), cached for 30 minutes
+with stale-cache fallback. Install with `opencode plugin add opencode-plugin-gasto-brl` or add
+`"plugins": ["opencode-plugin-gasto-brl"]` to your global `opencode.jsonc` and restart the app. The value is an
+estimate (`USD × rate × (1 + iof)`); subscription plans report zero cost.
 
 ## Licença / License
 
