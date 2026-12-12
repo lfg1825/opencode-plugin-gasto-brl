@@ -46,7 +46,7 @@ export default Plugin.define({
         const cost = () => (input.sessionID ? context.data.session.cost(input.sessionID) : 0)
         return (
           <Show when={input.sessionID && cost() > 0 ? label(cost()) : undefined}>
-            {(text) => <text>{` ${text}`}</text>}
+            {(text) => <text>{` ${text()}`}</text>}
           </Show>
         )
       },
